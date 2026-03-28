@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>Profile</title>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col items-center">
+
+  <!-- Top Navbar -->
+  <header class="w-full bg-gray-800 p-6 shadow-lg flex justify-between items-center">
+    <div class="flex gap-4">
+      <div class=" bg-red-500 mb-2 w-10 h-10 rounded-full overflow-hidden">
+        <a href="/upload"><img class="w-full h-full object-cover" src="/images/upload/<%= user.profilepic %>" alt=""></a>
+      </div>
+      <h1 class="text-2xl font-bold">Welcome, <%= user.name %> 👋</h1>
+    </div>
+    <a href="/logout" class="bg-red-500 px-4 py-2 rounded-lg hover:bg-red-600 transition">Logout</a>
+  </header>
+
+  <main class="w-full max-w-3xl mt-10 px-4">
+
+    <!-- Create Post Section -->
+    <section class="bg-gray-800 p-6 rounded-2xl shadow-md mb-8">
+      <h2 class="text-xl font-semibold mb-4">Create a Post</h2>
+      <form action="/createpost" method="POST" class="flex flex-col gap-4">
+        <textarea name="data" placeholder="What's on your mind, <%= user.name %> ?" 
+          class="w-full bg-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        <button type="submit" class="bg-blue-600 py-2 rounded-lg hover:bg-blue-700 transition">Post</button>
+      </form>
+    </section>
+
+    <!-- Posts Section -->
+    <section>
+      <h2 class="text-xl font-semibold mb-4">Your Posts</h2>
+      <div class="flex flex-col gap-6">
+   <% if (user.posts.length > 0) { %>
+  <% user.posts.reverse().forEach((p) => { %>
+    <div class="bg-gray-800 p-6 rounded-2xl shadow-md">
+      <h3 class="font-bold text-lg">@<%= user.username %></h3>
+      <p class="mt-2 text-gray-300"><%= p.data %></p>
+      <div class="mt-4 flex gap-6">
+  <a href="/like/<%= p._id %>" class="text-blue-400 hover:underline">
+    Like (<%= p.like.length %>)
+  </a>
+  <a href="" class="text-green-400 hover:underline">Edit</a>
+</div>
+
+    </div>
+  <% }) %>
+<% } else { %>
+  <h2 class="text-xl font-semibold mb-4">No post available</h2>
+<% } %>
+
+        
+          
+
+          
+       
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
